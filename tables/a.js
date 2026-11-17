@@ -133,6 +133,33 @@ function getJSubcultureFleaMarketLink(B3, minPrice, maxPrice, label, sort = 1) {
     };
 }
 
+function getAuctionLink(
+    p,
+    minPrice,
+    maxPrice,
+    label,
+    select = "22",
+) {
+    if (!p) return "";
+
+    const params = new URLSearchParams({
+        p,
+        fixed: 2,
+        auccat: 25888,
+        price_type: "currentprice",
+        min: minPrice,
+        max: maxPrice,
+        b: 1,
+        is_postage_mode: 0,
+        n: 100,
+        select,
+        mode: 3,
+    });
+    return {
+        url: `https://auctions.yahoo.co.jp/search/search?${params}`,
+        text: label,
+    };
+}
 function getJSubcultureAuctionLink(
     B3,
     A3,
@@ -461,6 +488,55 @@ function createTable() {
             ),
         }),
         "Auction",
+    );
+
+    
+    /*
+    ENDING
+    https://auctions.yahoo.co.jp/search/search?p=%E3%83%95%E3%82%A7%E3%82%A4%E3%83%88&fixed=2&auccat=25888&price_type=currentprice&min=0&max=17000&b=1&is_postage_mode=1&n=100&select=5&mode=3
+    BIDS
+    https://auctions.yahoo.co.jp/search/search?p=%E3%83%95%E3%82%A7%E3%82%A4%E3%83%88&fixed=2&auccat=25888&price_type=currentprice&min=0&max=17000&b=1&is_postage_mode=1&n=100&select=3&mode=3
+    NEW
+    https://auctions.yahoo.co.jp/search/search?p=%E3%83%95%E3%82%A7%E3%82%A4%E3%83%88&fixed=2&auccat=25888&price_type=currentprice&min=0&max=17000&b=1&is_postage_mode=1&n=100&select=22&mode=3
+    LOW
+    https://auctions.yahoo.co.jp/search/search?p=%E3%83%95%E3%82%A7%E3%82%A4%E3%83%88&fixed=2&auccat=25888&price_type=currentprice&min=0&max=17000&b=1&is_postage_mode=1&n=100&select=31&mode=3
+    LOW_NO_SHIP
+    https://auctions.yahoo.co.jp/search/search?p=%E3%83%95%E3%82%A7%E3%82%A4%E3%83%88&fixed=2&auccat=25888&price_type=currentprice&min=0&max=17000&b=1&is_postage_mode=0&n=100&select=1&mode=3
+    high_no_ship
+    https://auctions.yahoo.co.jp/search/search?p=%E3%83%95%E3%82%A7%E3%82%A4%E3%83%88&fixed=2&auccat=25888&price_type=currentprice&min=0&max=17000&b=1&is_postage_mode=0&n=100&select=2&mode=3
+    */
+    addColumnO(
+        ([name_japanese, name, mfc]) => ({
+            N: getAuctionLink(
+                name_japanese,
+                minPrice,
+                maxPrice,
+                "N",
+                "22",
+            ),
+            L: getAuctionLink(
+                name_japanese,
+                minPrice,
+                maxPrice,
+                "L",
+                "1",
+            ),
+            B: getAuctionLink(
+                name_japanese,
+                minPrice,
+                maxPrice,
+                "B",
+                "3",
+            ),
+            E: getAuctionLink(
+                name_japanese,
+                minPrice,
+                maxPrice,
+                "E",
+                "5",
+            ),
+        }),
+        "AuctionY",
     );
 
     addColumnO(
