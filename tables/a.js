@@ -49,6 +49,26 @@ function getBuyeeLink(B4, A4, AG4, AH4, label, sort = "") {
         text: label,
     };
 }
+function getMercariLink(keyword, minPrice, maxPrice, label, sort = "created_time", order="desc", status="on_sale") {
+    if (!keyword) return "";
+
+    const params = new URLSearchParams({
+        keyword,
+        category_id: 81,
+        price_min: Math.max(300, minPrice),
+        price_max: maxPrice,
+        sort,
+        order,
+    });
+    if(status)
+        params.set("status", status);
+
+    return {
+        url: `https://jp.mercari.com/search?${params}`,
+        text: label,
+    }
+}
+
 function getDoorzoLink(
     B4,
     minPrice,
@@ -294,7 +314,7 @@ function createTable() {
 
         data.forEach((n, i) => n.push(...getValue(arr[i])));
         top2.push([group, headers.length]);
-        ths.push(...headers);
+        // ths.push(...headers);
     };
 
     function ul(links) {
@@ -319,7 +339,7 @@ function createTable() {
             );
         });
         top2.push([group, names.length]);
-        ths.push(...names);
+        // ths.push(...names);
     };
     const addColumnS = (getValue, names, group = "") => {
         addColumn(
@@ -392,32 +412,21 @@ function createTable() {
         }),
         "Doorzo",
     );
-    addColumnO(
-        ([name_japanese, name, mfc]) => ({
-            N: getDoorzoLink(name_japanese, minPrice, maxPrice, "N"),
-            L: getDoorzoLink(
-                name_japanese,
-                minPrice,
-                maxPrice,
-                "L",
-                "price_asc",
-            ),
-            H: getDoorzoLink(
-                name_japanese,
-                minPrice,
-                maxPrice,
-                "H",
-                "price_desc",
-            ),
-        }),
-        "Doorzo",
-    );
 
     addColumnO(
         ([name_japanese, name, mfc]) => ({
             N: getJSubcultureLink(name_japanese, minPrice, maxPrice, "N", 0),
             L: getJSubcultureLink(name_japanese, minPrice, maxPrice, "L", 2),
             H: getJSubcultureLink(name_japanese, minPrice, maxPrice, "H", 1),
+        }),
+        "JMerca",
+    );
+    addColumnO(
+        ([name_japanese, name, mfc]) => ({
+            N: getMercariLink(name_japanese, minPrice, maxPrice, "N", "created_time", "desc"),
+            L: getMercariLink(name_japanese, minPrice, maxPrice, "L", "price", "asc"),
+            H: getMercariLink(name_japanese, minPrice, maxPrice, "H", "price", "desc"),
+            O: getMercariLink(name_japanese, minPrice, maxPrice, "O", "created_time", "desc", null),
         }),
         "Merca",
     );
@@ -777,16 +786,40 @@ function createTable() {
 
 
 
+    
+    const headers = [document.querySelector(".sticky-header-wrapper"), document.querySelectorAll(".sticky-name-wrapper")[1]];
+    const firstHeader = document.querySelector(".sticky-header-wrapper");
+    const firstHeaderHeight = firstHeader.getBoundingClientRect().height;
+    firstHeader.style.pointerEvents = "none";
+    firstHeader.style.position= "sticky";
+    // document.body.addEventListener("mouseover", (ev) => {
+    //     // const topViewport = event.clientY; // Distance from top of the visible window (px)
+    //     // const topPage = event.pageY;         // Distance from top of the entire page, including scroll (px)
 
+    //     // console.log({ topViewport, topPage });
+    //         firstHeader.style.top = `${ev.clientY-firstHeaderHeight}px`
+
+    // });
+    document.querySelectorAll('.mytr > td > a').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+            // const bb = el.parentElement.parentElement.getBoundingClientRect();
+            // headers.forEach(e => e.style.top = `${bb.top-firstHeaderHeight}px`)
+        });
+
+    });
     document.querySelectorAll('.mytr[data-row]').forEach(el => {
         el.addEventListener('mouseenter', () => {
             document.querySelectorAll(`.mytr[data-row="${el.dataset.row}"]`)
                 .forEach(e => e.classList.add('hover'));
+            const bb = el.getBoundingClientRect();
+            headers.forEach(e => e.style.top = `${bb.bottom}px`)
         });
 
         el.addEventListener('mouseleave', () => {
             document.querySelectorAll(`.mytr[data-row="${el.dataset.row}"]`)
                 .forEach(e => e.classList.remove('hover'));
+            // headers.forEach(e => e.style.top = "");
+            // firstHeader.style.top = "";
         });
     });
 
