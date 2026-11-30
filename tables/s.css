@@ -117,7 +117,7 @@ a {
     position: sticky;
     z-index: 10;
     overflow: hidden;
-    background-color: greenyellow;
+    background-color: var(--header-bg);
     display: inline-block;
 }
 .sticky-header-wrapper {

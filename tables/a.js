@@ -1,7 +1,7 @@
 console.log(new Date());
 
-function objectFilter(obj, cond){
-    return Object.fromEntries(Object.entries(obj).filter(cond))
+function objectFilter(obj, cond) {
+    return Object.fromEntries(Object.entries(obj).filter(cond));
 }
 
 function getLink(name, mfc) {
@@ -49,7 +49,15 @@ function getBuyeeLink(B4, A4, AG4, AH4, label, sort = "") {
         text: label,
     };
 }
-function getMercariLink(keyword, minPrice, maxPrice, label, sort = "created_time", order="desc", status="on_sale") {
+function getMercariLink(
+    keyword,
+    minPrice,
+    maxPrice,
+    label,
+    sort = "created_time",
+    order = "desc",
+    status = "on_sale",
+) {
     if (!keyword) return "";
 
     const params = new URLSearchParams({
@@ -60,13 +68,12 @@ function getMercariLink(keyword, minPrice, maxPrice, label, sort = "created_time
         sort,
         order,
     });
-    if(status)
-        params.set("status", status);
+    if (status) params.set("status", status);
 
     return {
         url: `https://jp.mercari.com/search?${params}`,
         text: label,
-    }
+    };
 }
 
 function getDoorzoLink(
@@ -153,18 +160,12 @@ function getJSubcultureFleaMarketLink(B3, minPrice, maxPrice, label, sort = 1) {
     };
 }
 
-function getAuctionLink(
-    p,
-    minPrice,
-    maxPrice,
-    label,
-    select = "22",
-) {
+function getAuctionLink(p, minPrice, maxPrice, label, select = "22") {
     if (!p) return "";
 
     const params = new URLSearchParams({
         p,
-        fixed: 2,
+        fixed: 0,
         auccat: 25888,
         price_type: "currentprice",
         min: minPrice,
@@ -273,13 +274,12 @@ function getMarketplaceLink(site, B3, C3, label) {
 
 function createTable() {
     const SAVEKEY = {
-        USERNAME : "username",
-        PASSWORD : "password",
-        MINPRICE : "minPrice",
-        MAXPRICE : "maxPrice",
-        TABLE : "table",
+        USERNAME: "username",
+        PASSWORD: "password",
+        MINPRICE: "minPrice",
+        MAXPRICE: "maxPrice",
+        TABLE: "table",
     };
-
 
     document.body.innerHTML = "";
     let arr = [
@@ -302,8 +302,8 @@ function createTable() {
     }
 
     const isFigure = true;
-    let minPrice = parseInt(localStorage.getItem(SAVEKEY.MINPRICE))  || 0;
-    let maxPrice = parseInt(localStorage.getItem(SAVEKEY.MAXPRICE))  || 20000;
+    let minPrice = parseInt(localStorage.getItem(SAVEKEY.MINPRICE)) || 0;
+    let maxPrice = parseInt(localStorage.getItem(SAVEKEY.MAXPRICE)) || 20000;
 
     let data = arr.map((n) => []);
     const top2 = [];
@@ -413,93 +413,121 @@ function createTable() {
         "Doorzo",
     );
 
+    // addColumnO(
+    //     ([name_japanese, name, mfc]) => ({
+    //         N: getJSubcultureLink(name_japanese, minPrice, maxPrice, "N", 0),
+    //         L: getJSubcultureLink(name_japanese, minPrice, maxPrice, "L", 2),
+    //         H: getJSubcultureLink(name_japanese, minPrice, maxPrice, "H", 1),
+    //     }),
+    //     "JMerca",
+    // );
     addColumnO(
         ([name_japanese, name, mfc]) => ({
-            N: getJSubcultureLink(name_japanese, minPrice, maxPrice, "N", 0),
-            L: getJSubcultureLink(name_japanese, minPrice, maxPrice, "L", 2),
-            H: getJSubcultureLink(name_japanese, minPrice, maxPrice, "H", 1),
-        }),
-        "JMerca",
-    );
-    addColumnO(
-        ([name_japanese, name, mfc]) => ({
-            N: getMercariLink(name_japanese, minPrice, maxPrice, "N", "created_time", "desc"),
-            L: getMercariLink(name_japanese, minPrice, maxPrice, "L", "price", "asc"),
-            H: getMercariLink(name_japanese, minPrice, maxPrice, "H", "price", "desc"),
-            O: getMercariLink(name_japanese, minPrice, maxPrice, "O", "created_time", "desc", null),
-        }),
-        "Merca",
-    );
-
-    addColumnO(
-        ([name_japanese, name, mfc]) => ({
-            N: getJSubcultureFleaMarketLink(
+            N: getMercariLink(
                 name_japanese,
                 minPrice,
                 maxPrice,
                 "N",
-                1,
+                "created_time",
+                "desc",
             ),
-            L: getJSubcultureFleaMarketLink(
+            L: getMercariLink(
                 name_japanese,
                 minPrice,
                 maxPrice,
                 "L",
-                2,
+                "price",
+                "asc",
             ),
-            H: getJSubcultureFleaMarketLink(
+            H: getMercariLink(
                 name_japanese,
                 minPrice,
                 maxPrice,
                 "H",
-                3,
+                "price",
+                "desc",
+            ),
+            O: getMercariLink(
+                name_japanese,
+                minPrice,
+                maxPrice,
+                "O",
+                "created_time",
+                "desc",
+                null,
             ),
         }),
-        "Flea",
+        "Merca",
     );
 
-    addColumnO(
-        ([name_japanese, name, mfc]) => ({
-            N: getJSubcultureAuctionLink(
-                name_japanese,
-                isFigure,
-                minPrice,
-                maxPrice,
-                "N",
-                "22",
-            ),
-            L: getJSubcultureAuctionLink(
-                name_japanese,
-                isFigure,
-                minPrice,
-                maxPrice,
-                "L",
-                "01",
-            ),
-            // H: getJSubcultureAuctionLink(
-            //     name_japanese, isFigure, minPrice, maxPrice, "H", "02",
-            // ),
-            B: getJSubcultureAuctionLink(
-                name_japanese,
-                isFigure,
-                minPrice,
-                maxPrice,
-                "B",
-                "03",
-            ),
-            E: getJSubcultureAuctionLink(
-                name_japanese,
-                isFigure,
-                minPrice,
-                maxPrice,
-                "E",
-                "05",
-            ),
-        }),
-        "Auction",
-    );
+    // addColumnO(
+    //     ([name_japanese, name, mfc]) => ({
+    //         N: getJSubcultureFleaMarketLink(
+    //             name_japanese,
+    //             minPrice,
+    //             maxPrice,
+    //             "N",
+    //             1,
+    //         ),
+    //         L: getJSubcultureFleaMarketLink(
+    //             name_japanese,
+    //             minPrice,
+    //             maxPrice,
+    //             "L",
+    //             2,
+    //         ),
+    //         H: getJSubcultureFleaMarketLink(
+    //             name_japanese,
+    //             minPrice,
+    //             maxPrice,
+    //             "H",
+    //             3,
+    //         ),
+    //     }),
+    //     "Flea",
+    // );
 
-    
+    // addColumnO(
+    //     ([name_japanese, name, mfc]) => ({
+    //         N: getJSubcultureAuctionLink(
+    //             name_japanese,
+    //             isFigure,
+    //             minPrice,
+    //             maxPrice,
+    //             "N",
+    //             "22",
+    //         ),
+    //         L: getJSubcultureAuctionLink(
+    //             name_japanese,
+    //             isFigure,
+    //             minPrice,
+    //             maxPrice,
+    //             "L",
+    //             "01",
+    //         ),
+    //         // H: getJSubcultureAuctionLink(
+    //         //     name_japanese, isFigure, minPrice, maxPrice, "H", "02",
+    //         // ),
+    //         B: getJSubcultureAuctionLink(
+    //             name_japanese,
+    //             isFigure,
+    //             minPrice,
+    //             maxPrice,
+    //             "B",
+    //             "03",
+    //         ),
+    //         E: getJSubcultureAuctionLink(
+    //             name_japanese,
+    //             isFigure,
+    //             minPrice,
+    //             maxPrice,
+    //             "E",
+    //             "05",
+    //         ),
+    //     }),
+    //     "Auction",
+    // );
+
     /*
     ENDING
     https://auctions.yahoo.co.jp/search/search?p=%E3%83%95%E3%82%A7%E3%82%A4%E3%83%88&fixed=2&auccat=25888&price_type=currentprice&min=0&max=17000&b=1&is_postage_mode=1&n=100&select=5&mode=3
@@ -516,36 +544,17 @@ function createTable() {
     */
     addColumnO(
         ([name_japanese, name, mfc]) => ({
-            N: getAuctionLink(
-                name_japanese,
-                minPrice,
-                maxPrice,
-                "N",
-                "22",
-            ),
-            L: getAuctionLink(
-                name_japanese,
-                minPrice,
-                maxPrice,
-                "L",
-                "1",
-            ),
-            B: getAuctionLink(
-                name_japanese,
-                minPrice,
-                maxPrice,
-                "B",
-                "3",
-            ),
-            E: getAuctionLink(
-                name_japanese,
-                minPrice,
-                maxPrice,
-                "E",
-                "5",
-            ),
+            N: getAuctionLink(name_japanese, minPrice, maxPrice, "N", "22"),
+            L: getAuctionLink(name_japanese, minPrice, maxPrice, "L", "1"),
+            H: getAuctionLink(name_japanese, minPrice, maxPrice, "H", "2"),
+            B: getAuctionLink(name_japanese, minPrice, maxPrice, "B", "3"),
+            E: getAuctionLink(name_japanese, minPrice, maxPrice, "E", "5"),
+            O: name_japanese ? {
+                url: `https://auctions.yahoo.co.jp/closedsearch/closedsearch?p=${encodeURIComponent(name_japanese)}&fixed=0&auccat=25888&b=1&n=100&select=6&mode=3&dest_pref_code=13`,
+                text: "O",
+            } : "",
         }),
-        "AuctionY",
+        "AuctionFlea",
     );
 
     addColumnO(
@@ -636,12 +645,17 @@ function createTable() {
     document.body.innerHTML = html;
 
     const originalTable = document.querySelector("table");
-    document.body.style.setProperty("--sticky-b", Math.ceil(originalTable.querySelector("thead").getBoundingClientRect().height) + "px")
+    document.body.style.setProperty(
+        "--sticky-b",
+        Math.ceil(
+            originalTable.querySelector("thead").getBoundingClientRect().height,
+        ) + "px",
+    );
 
     const stickyWrapper2 = document.createElement("div");
     stickyWrapper2.className = "po";
-    stickyWrapper2.style.height = Math.ceil(originalTable.getBoundingClientRect().height) + "px";
-
+    stickyWrapper2.style.height =
+        Math.ceil(originalTable.getBoundingClientRect().height) + "px";
 
     const stickyWrapper = document.createElement("div");
     stickyWrapper.className = "sticky-header-wrapper";
@@ -688,13 +702,13 @@ function createTable() {
         clonedTableN.style.marginLeft =
             "-" +
             Math.ceil(
-                originalTable.querySelector('.cell[data-column="0"]').getBoundingClientRect()
-                    .width,
+                originalTable
+                    .querySelector('.cell[data-column="0"]')
+                    .getBoundingClientRect().width,
             ) +
             "px";
 
-        if(i == 1){
-            
+        if (i == 1) {
             Object.assign(nameWrapper.style, {
                 left: "0",
                 top: "0",
@@ -703,9 +717,8 @@ function createTable() {
                 borderBottom: "var(--border)",
             });
 
-        nameWrapper2.style.height =
-            Math.ceil(originalTable.getBoundingClientRect().height) + "px";
-
+            nameWrapper2.style.height =
+                Math.ceil(originalTable.getBoundingClientRect().height) + "px";
         }
     }
 
@@ -763,9 +776,16 @@ function createTable() {
             el.style.borderTop = el.style.borderBottom = "";
         });
         t = after ? target.nextSibling : target;
-        if (t) document.querySelectorAll(`.mytr[data-row="${t.dataset.row}"]`).forEach(el => el.style.borderTop = "4px solid #f00");
+        if (t)
+            document
+                .querySelectorAll(`.mytr[data-row="${t.dataset.row}"]`)
+                .forEach((el) => (el.style.borderTop = "4px solid #f00"));
         if (t.previousElementSibling)
-            document.querySelectorAll(`.mytr[data-row="${t.previousElementSibling.dataset.row}"]`).forEach(el => el.style.borderBottom = "4px solid #f00");
+            document
+                .querySelectorAll(
+                    `.mytr[data-row="${t.previousElementSibling.dataset.row}"]`,
+                )
+                .forEach((el) => (el.style.borderBottom = "4px solid #f00"));
 
         //
     });
@@ -784,14 +804,58 @@ function createTable() {
         // updateRowIndexes();
     });
 
+    const headers = [
+        document.querySelector(".sticky-header-wrapper"),
+        document.querySelectorAll(".sticky-name-wrapper")[1],
+    ];
 
+    headers.forEach((el) => {
+        const clone = el.parentElement.cloneNode(true);
+        originalTable.parentNode.insertBefore(clone, originalTable);
+    });
 
-    
-    const headers = [document.querySelector(".sticky-header-wrapper"), document.querySelectorAll(".sticky-name-wrapper")[1]];
+    headers.forEach((el, i) => {
+        const clone = el.parentElement.cloneNode(true);
+        originalTable.parentNode.insertBefore(clone, originalTable);
+        const e = clone.firstElementChild;
+        e.style.position = "fixed";
+        clone.classList.add("bottom-sticky");
+        e.style.top = "unset";
+        e.style.bottom = "0px";
+
+        const fixedEl = e;
+        const targetEl = originalTable;
+
+        const closure = i;
+        function updateBottom() {
+            if (!fixedEl || !targetEl) return;
+
+            fixedEl.style.left = (i>0)? `max(-${fixedEl.style.marginLeft}, -${window.scrollX}px)` : `-${window.scrollX}px`;
+
+            const rect = targetEl.getBoundingClientRect();
+            const isBottomOnscreen =
+                rect.bottom >= 0 && rect.bottom <= window.innerHeight;
+
+            if (!isBottomOnscreen) {
+                fixedEl.style.bottom = "0px";
+                return;
+            }
+
+            const distanceFromViewportBottom = Math.max(
+                0,
+                window.innerHeight - rect.bottom,
+            );
+            fixedEl.style.bottom = `${distanceFromViewportBottom}px`;
+        }
+
+        window.addEventListener("scroll", updateBottom, { passive: true });
+        window.addEventListener("resize", updateBottom, { passive: true });
+    });
+
     const firstHeader = document.querySelector(".sticky-header-wrapper");
     const firstHeaderHeight = firstHeader.getBoundingClientRect().height;
     firstHeader.style.pointerEvents = "none";
-    firstHeader.style.position= "sticky";
+    firstHeader.style.position = "sticky";
     // document.body.addEventListener("mouseover", (ev) => {
     //     // const topViewport = event.clientY; // Distance from top of the visible window (px)
     //     // const topPage = event.pageY;         // Distance from top of the entire page, including scroll (px)
@@ -800,30 +864,29 @@ function createTable() {
     //         firstHeader.style.top = `${ev.clientY-firstHeaderHeight}px`
 
     // });
-    document.querySelectorAll('.mytr > td > a').forEach(el => {
-        el.addEventListener('mouseenter', () => {
+    document.querySelectorAll(".mytr > td > a").forEach((el) => {
+        el.addEventListener("mouseenter", () => {
             // const bb = el.parentElement.parentElement.getBoundingClientRect();
             // headers.forEach(e => e.style.top = `${bb.top-firstHeaderHeight}px`)
         });
-
     });
-    document.querySelectorAll('.mytr[data-row]').forEach(el => {
-        el.addEventListener('mouseenter', () => {
-            document.querySelectorAll(`.mytr[data-row="${el.dataset.row}"]`)
-                .forEach(e => e.classList.add('hover'));
+    document.querySelectorAll(".mytr[data-row]").forEach((el) => {
+        el.addEventListener("mouseenter", () => {
+            document
+                .querySelectorAll(`.mytr[data-row="${el.dataset.row}"]`)
+                .forEach((e) => e.classList.add("hover"));
             const bb = el.getBoundingClientRect();
-            headers.forEach(e => e.style.top = `${bb.bottom}px`)
+            headers.forEach((e) => (e.style.top = `${bb.bottom}px`));
         });
 
-        el.addEventListener('mouseleave', () => {
-            document.querySelectorAll(`.mytr[data-row="${el.dataset.row}"]`)
-                .forEach(e => e.classList.remove('hover'));
+        el.addEventListener("mouseleave", () => {
+            document
+                .querySelectorAll(`.mytr[data-row="${el.dataset.row}"]`)
+                .forEach((e) => e.classList.remove("hover"));
             // headers.forEach(e => e.style.top = "");
             // firstHeader.style.top = "";
         });
     });
-
-    
 
     function updateRowIndexes() {
         [...tbody.children].forEach((tr, i) => {
@@ -842,29 +905,30 @@ function createTable() {
             () => "abcdefghijklmnopqrstuvwxyz"[(Math.random() * 52) | 0],
         ).join("");
 
-    function containerTexts(n){
+    function containerTexts(n) {
         const containerUserPass = document.createElement("div");
         containerUserPass.className = "flex";
 
-        return [containerUserPass, ...[...new Array(n)].map((_, i) => {
-
-            const textUsername = document.createElement("input");
-            containerUserPass.appendChild(textUsername);
-            return textUsername
-        })]
+        return [
+            containerUserPass,
+            ...[...new Array(n)].map((_, i) => {
+                const textUsername = document.createElement("input");
+                containerUserPass.appendChild(textUsername);
+                return textUsername;
+            }),
+        ];
     }
-    
+
     const [containerUserPass, textUsername, textPassword] = containerTexts(2);
 
     document.body.appendChild(containerUserPass);
-    
+
     if (!localStorage.hasOwnProperty(SAVEKEY.USERNAME))
         localStorage.setItem(SAVEKEY.USERNAME, randomString(32));
     textUsername.addEventListener("input", () =>
         localStorage.setItem(SAVEKEY.USERNAME, textUsername.value),
     );
     textUsername.value = localStorage.getItem(SAVEKEY.USERNAME);
-
 
     textPassword.type = "password";
     if (!localStorage.hasOwnProperty(SAVEKEY.PASSWORD))
@@ -957,13 +1021,11 @@ function createTable() {
     });
     containerButtons.appendChild(buttonCopy);
 
-
-    
     const [containerMinMax, textMin, textMax] = containerTexts(2);
     document.body.appendChild(containerMinMax);
-    [textMin, textMax].forEach(el => {
+    [textMin, textMax].forEach((el) => {
         el.type = "number";
-    })
+    });
     textMin.value = minPrice;
     textMin.addEventListener("input", () =>
         localStorage.setItem("minPrice", textMin.value),
@@ -1001,7 +1063,9 @@ function createTable() {
     }
     window.addRow = addRow;
     function removeRow(index) {
-        document.querySelectorAll(`.mytr[data-row="${index}"]`).forEach(el => el.remove());
+        document
+            .querySelectorAll(`.mytr[data-row="${index}"]`)
+            .forEach((el) => el.remove());
         updateRowIndexes();
         save();
     }
