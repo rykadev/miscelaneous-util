@@ -4,6 +4,12 @@ function objectFilter(obj, cond) {
     return Object.fromEntries(Object.entries(obj).filter(cond));
 }
 
+function getLinkS(url, text) {
+    return {
+        url,
+        text,
+    };
+}
 function getLink(name, mfc) {
     if (!mfc) {
         if (!name) return "";
@@ -460,88 +466,6 @@ function createTable() {
         "Merca",
     );
 
-    // addColumnO(
-    //     ([name_japanese, name, mfc]) => ({
-    //         N: getJSubcultureFleaMarketLink(
-    //             name_japanese,
-    //             minPrice,
-    //             maxPrice,
-    //             "N",
-    //             1,
-    //         ),
-    //         L: getJSubcultureFleaMarketLink(
-    //             name_japanese,
-    //             minPrice,
-    //             maxPrice,
-    //             "L",
-    //             2,
-    //         ),
-    //         H: getJSubcultureFleaMarketLink(
-    //             name_japanese,
-    //             minPrice,
-    //             maxPrice,
-    //             "H",
-    //             3,
-    //         ),
-    //     }),
-    //     "Flea",
-    // );
-
-    // addColumnO(
-    //     ([name_japanese, name, mfc]) => ({
-    //         N: getJSubcultureAuctionLink(
-    //             name_japanese,
-    //             isFigure,
-    //             minPrice,
-    //             maxPrice,
-    //             "N",
-    //             "22",
-    //         ),
-    //         L: getJSubcultureAuctionLink(
-    //             name_japanese,
-    //             isFigure,
-    //             minPrice,
-    //             maxPrice,
-    //             "L",
-    //             "01",
-    //         ),
-    //         // H: getJSubcultureAuctionLink(
-    //         //     name_japanese, isFigure, minPrice, maxPrice, "H", "02",
-    //         // ),
-    //         B: getJSubcultureAuctionLink(
-    //             name_japanese,
-    //             isFigure,
-    //             minPrice,
-    //             maxPrice,
-    //             "B",
-    //             "03",
-    //         ),
-    //         E: getJSubcultureAuctionLink(
-    //             name_japanese,
-    //             isFigure,
-    //             minPrice,
-    //             maxPrice,
-    //             "E",
-    //             "05",
-    //         ),
-    //     }),
-    //     "Auction",
-    // );
-
-    /*
-    ENDING
-    https://auctions.yahoo.co.jp/search/search?p=%E3%83%95%E3%82%A7%E3%82%A4%E3%83%88&fixed=2&auccat=25888&price_type=currentprice&min=0&max=17000&b=1&is_postage_mode=1&n=100&select=5&mode=3
-    BIDS
-    https://auctions.yahoo.co.jp/search/search?p=%E3%83%95%E3%82%A7%E3%82%A4%E3%83%88&fixed=2&auccat=25888&price_type=currentprice&min=0&max=17000&b=1&is_postage_mode=1&n=100&select=3&mode=3
-    NEW
-    https://auctions.yahoo.co.jp/search/search?p=%E3%83%95%E3%82%A7%E3%82%A4%E3%83%88&fixed=2&auccat=25888&price_type=currentprice&min=0&max=17000&b=1&is_postage_mode=1&n=100&select=22&mode=3
-    LOW
-    https://auctions.yahoo.co.jp/search/search?p=%E3%83%95%E3%82%A7%E3%82%A4%E3%83%88&fixed=2&auccat=25888&price_type=currentprice&min=0&max=17000&b=1&is_postage_mode=1&n=100&select=31&mode=3
-    LOW_NO_SHIP
-    https://auctions.yahoo.co.jp/search/search?p=%E3%83%95%E3%82%A7%E3%82%A4%E3%83%88&fixed=2&auccat=25888&price_type=currentprice&min=0&max=17000&b=1&is_postage_mode=0&n=100&select=1&mode=3
-    high_no_ship
-    https://auctions.yahoo.co.jp/search/search?p=%E3%83%95%E3%82%A7%E3%82%A4%E3%83%88&fixed=2&auccat=25888&price_type=currentprice&min=0&max=17000&b=1&is_postage_mode=0&n=100&select=2&mode=3
-    */
     addColumnO(
         ([name_japanese, name, mfc]) => ({
             N: getAuctionLink(name_japanese, minPrice, maxPrice, "N", "22"),
@@ -549,13 +473,18 @@ function createTable() {
             H: getAuctionLink(name_japanese, minPrice, maxPrice, "H", "2"),
             B: getAuctionLink(name_japanese, minPrice, maxPrice, "B", "3"),
             E: getAuctionLink(name_japanese, minPrice, maxPrice, "E", "5"),
-            O: name_japanese ? {
-                url: `https://auctions.yahoo.co.jp/closedsearch/closedsearch?p=${encodeURIComponent(name_japanese)}&fixed=0&auccat=25888&b=1&n=100&select=6&mode=3&dest_pref_code=13`,
-                text: "O",
-            } : "",
+            O: name_japanese ? getLink("O", `https://auctions.yahoo.co.jp/closedsearch/closedsearch?p=${encodeURIComponent(name_japanese)}&fixed=0&auccat=25888&b=1&n=100&select=6&mode=3&dest_pref_code=13`) : "",
         }),
         "AuctionFlea",
     );
+    addColumnO(
+        ([name_japanese, name, mfc]) => ({
+            M: name_japanese ? getLinkS(`https://www.j-subculture.com/en/searches/mercari-lists?sort=2&sh_mercari=1&keyword=${encodeURIComponent(name_japanese)}&category_id=0B6AF388CC9BA06&price_min=${minPrice}&price_max=${maxPrice}&condition_all=0&condition01=0&condition02=0&condition03=0&condition04=0&condition05=0&condition06=0&genuine=0&seller=0&seller_id=&shipping=2&page=1`, "M") : "",
+            F: name_japanese ? getLinkS(`https://www.j-subculture.com/en/searches/fleamarket-lists?sort=2&sh_fleamarket=1&keyword=${encodeURIComponent(name_japanese)}&category_id=30953ECD742FFDB&price_min=${minPrice}&price_max=${maxPrice}&condition_all=0&condition01=0&condition02=0&condition03=0&condition04=0&condition05=0&seller_id=`, "F") : "",
+        }),
+        "JSub",
+    );
+    
 
     addColumnO(
         ([name_japanese, name, mfc]) => ({
