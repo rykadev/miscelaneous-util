@@ -473,7 +473,7 @@ function createTable() {
             H: getAuctionLink(name_japanese, minPrice, maxPrice, "H", "2"),
             B: getAuctionLink(name_japanese, minPrice, maxPrice, "B", "3"),
             E: getAuctionLink(name_japanese, minPrice, maxPrice, "E", "5"),
-            O: name_japanese ? getLink("O", `https://auctions.yahoo.co.jp/closedsearch/closedsearch?p=${encodeURIComponent(name_japanese)}&fixed=0&auccat=25888&b=1&n=100&select=6&mode=3&dest_pref_code=13`) : "",
+            O: name_japanese ? getLinkS(`https://auctions.yahoo.co.jp/closedsearch/closedsearch?p=${encodeURIComponent(name_japanese)}&fixed=0&auccat=25888&b=1&n=100&select=6&mode=3&dest_pref_code=13`, "O") : "",
         }),
         "AuctionFlea",
     );
